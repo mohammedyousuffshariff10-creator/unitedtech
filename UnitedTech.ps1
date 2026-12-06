@@ -32,11 +32,29 @@ function OfficeScript {
     return $null
 }
 function WindowsLicence {
-    if (-not (Test-Admin)) { Write-Host "Run as Administrator." -ForegroundColor Red; return }
-    $key = Read-Host "Enter valid 25-character Windows product key"
-    if ($key -notmatch '^[A-Za-z0-9]{5}(-[A-Za-z0-9]{5}){4}$') { Write-Host "Invalid key format." -ForegroundColor Red; return }
-    & cscript.exe //nologo "$env:windir\system32\slmgr.vbs" /ipk $key
-    & cscript.exe //nologo "$env:windir\system32\slmgr.vbs" /ato
+    Clear-Host
+    Line
+    Center "UNITEDTECH 3.0 | WINDOWS LICENCE ACTIVATION" Cyan
+    Line
+    Write-Host ""
+    Write-Host "    [1] Activate Anyway" -ForegroundColor Green
+    Write-Host "    [0] Go Back" -ForegroundColor White
+    Write-Host ""
+    Line
+
+    $activationChoice = (Read-Host "`n    Select an option").Trim()
+    switch ($activationChoice) {
+        "1" {
+            if (-not (Test-Admin)) {
+                Write-Host "`n    Please run UNITEDTECH as Administrator." -ForegroundColor Red
+                return
+            }
+            Write-Host "`n    Starting Windows online activation..." -ForegroundColor Cyan
+            & cscript.exe //nologo "$env:windir\system32\slmgr.vbs" /ato
+        }
+        "0" { return }
+        default { Write-Host "`n    Invalid selection." -ForegroundColor Red }
+    }
 }
 function OfficeLicence {
     if (-not (Test-Admin)) { Write-Host "Run as Administrator." -ForegroundColor Red; return }
